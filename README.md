@@ -1,6 +1,6 @@
-# Dashboard 2027
+# Keep dreaming
 
-A personal dashboard for yearly goals and daily habits. Log minutes with one click and watch a route climb a mountain as the year goes by. The interface is in Spanish.
+A personal dashboard for 2027 goals and daily habits. Log minutes with one click and watch a route climb a mountain as the year goes by. The interface is in Spanish.
 
 ![Dashboard with sample data](docs/screenshot.webp)
 
