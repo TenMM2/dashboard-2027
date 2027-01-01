@@ -2,6 +2,8 @@
 
 A personal dashboard for 2027 goals and daily habits. Log minutes with one click and watch a route climb a mountain as the year goes by. The interface is in Spanish.
 
+**Live:** https://tenmm2.github.io/keep-dreaming/
+
 ![Dashboard with sample data](docs/screenshot.webp)
 
 ## Features
