@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Panel personal de metas y hábitos para 2027.">
+  <meta name="robots" content="noindex">
+  <title>Mi 2027</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <!-- blocking="render": no se pinta nada hasta que la página está montada, así no da saltos -->
+  <script src="app.js" defer blocking="render"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Mi 2027</h1>
+      <nav class="menu cristal" aria-label="Menú">
+        <button type="button" id="ir-a-ayer">Ayer</button>
+        <button type="button" id="ir-a-hoy">Hoy</button>
+        <button type="button" id="abrir-ajustes">Ajustes</button>
+      </nav>
+    </header>
+
+    <nav class="dias" aria-label="Cambiar de día">
+      <button type="button" id="dia-anterior" aria-label="Día anterior">‹</button>
+      <p id="fecha" aria-live="polite"></p>
+      <button type="button" id="dia-siguiente" aria-label="Día siguiente">›</button>
+    </nav>
+
+    <p id="aviso" role="alert" hidden></p>
+
+    <div class="panel">
+    <section aria-labelledby="titulo-puntos" class="tarjeta cristal" id="puntos">
+      <h2 id="titulo-puntos">Progreso del día</h2>
+      <div class="anillo">
+        <progress max="100" aria-labelledby="titulo-puntos"></progress>
+        <p class="cifra"><output aria-live="off"></output> <span class="objetivo">de 100</span></p>
+      </div>
+      <p id="faltan"></p>
+      <p id="estado" role="status" class="solo-lector"></p>
+    </section>
+
+    <section aria-labelledby="titulo-metas">
+      <h2 id="titulo-metas" class="solo-lector">Metas</h2>
+      <div id="metas"></div>
+    </section>
+
+    <section aria-labelledby="titulo-rutina" class="tarjeta cristal">
+      <h2 id="titulo-rutina">Rutina diaria</h2>
+      <div id="rutina"></div>
+    </section>
+
+    <section aria-labelledby="titulo-semana" class="tarjeta cristal" id="semana">
+      <h2 id="titulo-semana"></h2>
+      <div id="barras"></div>
+    </section>
+    </div>
+
+    <section aria-labelledby="titulo-cima" class="tarjeta cristal" id="cima">
+      <div class="texto">
+        <h2 id="titulo-cima">Meta de 2027</h2>
+        <p class="cifra"><output aria-live="off"></output> %</p>
+        <p id="horas"></p>
+      </div>
+      <!-- Foto y ruta comparten coordenadas: siempre encajan, a cualquier tamaño -->
+      <svg viewBox="0 90 1600 440" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <image href="cima.webp" width="1600" height="560"/>
+        <path class="bandera" d="M1178 174v-46l34 11-34 12"/>
+        <path class="puntos" pathLength="100" d="M851 436.8 868 424.6 884 427.2 900 432.5 916 430.8 932 424 949 411 965 396 981 380.5 997 365.2 1013 348.7 1030 326 1046 304.9 1062 288.2 1078 271.2 1094 255.4 1111 238.3 1127 220.3 1143 200.6 1159 180 1176 172"/>
+        <path class="hecha" pathLength="100" d="M851 436.8 868 424.6 884 427.2 900 432.5 916 430.8 932 424 949 411 965 396 981 380.5 997 365.2 1013 348.7 1030 326 1046 304.9 1062 288.2 1078 271.2 1094 255.4 1111 238.3 1127 220.3 1143 200.6 1159 180 1176 172"/>
+        <path class="marca halo" pathLength="100" d="M851 436.8 868 424.6 884 427.2 900 432.5 916 430.8 932 424 949 411 965 396 981 380.5 997 365.2 1013 348.7 1030 326 1046 304.9 1062 288.2 1078 271.2 1094 255.4 1111 238.3 1127 220.3 1143 200.6 1159 180 1176 172"/>
+        <path class="marca" pathLength="100" d="M851 436.8 868 424.6 884 427.2 900 432.5 916 430.8 932 424 949 411 965 396 981 380.5 997 365.2 1013 348.7 1030 326 1046 304.9 1062 288.2 1078 271.2 1094 255.4 1111 238.3 1127 220.3 1143 200.6 1159 180 1176 172"/>
+      </svg>
+    </section>
+  </main>
+
+  <dialog id="ajustes" aria-labelledby="titulo-ajustes">
+    <h2 id="titulo-ajustes">Ajustes</h2>
+    <form id="form-metas" aria-labelledby="titulo-ajustes">
+      <div id="campos-metas"></div>
+      <fieldset>
+        <legend>Meta de 2027</legend>
+        <label>Horas en todo el año, sumando las dos metas <input type="number" id="horas-anuales" required min="1" max="8760" step="1" inputmode="numeric"></label>
+      </fieldset>
+      <p class="nota">Los minutos nuevos cuentan desde hoy. Los días anteriores conservan su puntuación.</p>
+      <div class="botones">
+        <button type="button" id="cerrar-ajustes">Cancelar</button>
+        <button type="submit" class="principal">Guardar metas</button>
+      </div>
+    </form>
+    <h3>Copia de seguridad</h3>
+    <p class="nota">Tus datos solo están en este navegador. Exporta una copia de vez en cuando.</p>
+    <div class="botones">
+      <button type="button" id="exportar">Exportar</button>
+      <button type="button" id="importar">Importar</button>
+      <button type="button" id="borrar">Borrar todo</button>
+      <input type="file" id="archivo" accept=".json,application/json" aria-label="Archivo de copia" hidden>
+    </div>
+  </dialog>
+
+  <template id="plantilla-campos">
+    <fieldset>
+      <legend></legend>
+      <label>Nombre <input type="text" required maxlength="40" pattern=".*\S.*" title="Escribe un nombre" autocomplete="off"></label>
+      <label>Minutos al día <input type="number" required min="1" max="1440" step="1" inputmode="numeric"></label>
+    </fieldset>
+  </template>
+
+  <!-- Objetos que se llenan: el rectángulo .nivel sube dentro de la silueta -->
+  <template id="objeto-ingles">
+    <svg class="objeto" viewBox="0 0 96 80" aria-hidden="true">
+      <defs>
+        <clipPath id="silueta-libro"><path d="M48 15C38 7 20 6 7 10v56c13-4 31-3 41 5 10-8 28-9 41-5V10C76 6 58 7 48 15Z"/></clipPath>
+        <linearGradient id="tinta-libro" x2="0" y2="1"><stop stop-color="#8ff0d2"/><stop offset="1" stop-color="#2a9fb5"/></linearGradient>
+      </defs>
+      <g clip-path="url(#silueta-libro)">
+        <rect width="96" height="80" class="vacio"/>
+        <rect y="6" width="96" height="66" fill="url(#tinta-libro)" class="nivel"/>
+      </g>
+      <path class="detalle" d="M16 23c8-2 17-1 24 3M16 35c8-2 17-1 24 3M16 47c8-2 17-1 24 3M80 23c-8-2-17-1-24 3M80 35c-8-2-17-1-24 3M80 47c-8-2-17-1-24 3"/>
+      <path class="borde" d="M48 15C38 7 20 6 7 10v56c13-4 31-3 41 5 10-8 28-9 41-5V10C76 6 58 7 48 15ZM48 15v56"/>
+    </svg>
+  </template>
+  <template id="objeto-certificaciones">
+    <svg class="objeto" viewBox="0 0 96 80" aria-hidden="true">
+      <defs>
+        <clipPath id="silueta-escudo"><path d="M48 4c9 7 19 9 29 9v23c0 20-12 33-29 40-17-7-29-20-29-40V13c10 0 20-2 29-9Z"/></clipPath>
+        <linearGradient id="tinta-escudo" x2="0" y2="1"><stop stop-color="#ffd9a0"/><stop offset="1" stop-color="#f08a5d"/></linearGradient>
+      </defs>
+      <g clip-path="url(#silueta-escudo)">
+        <rect width="96" height="80" class="vacio"/>
+        <rect y="4" width="96" height="72" fill="url(#tinta-escudo)" class="nivel"/>
+      </g>
+      <path class="detalle" d="M35 39l9 10 18-20"/>
+      <path class="borde" d="M48 4c9 7 19 9 29 9v23c0 20-12 33-29 40-17-7-29-20-29-40V13c10 0 20-2 29-9Z"/>
+    </svg>
+  </template>
+
+  <template id="plantilla-meta">
+    <article class="tarjeta cristal">
+      <h3></h3>
+      <p class="cifra"><output aria-live="off"></output> <span class="objetivo"></span></p>
+      <progress></progress>
+      <div class="botones">
+        <button type="button" data-minutos="-10">−10</button>
+        <button type="button" data-minutos="10">+10</button>
+        <button type="button" data-minutos="30" class="principal">+30 min</button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
